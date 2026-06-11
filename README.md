@@ -303,8 +303,8 @@ The persona and all identifiers are invented. The KB starts empty.
 | Onboarding (interview → Toulmin schema wizard → document ingest) | ✅ merged |
 | Tests | ✅ passing (`python -m pytest`) |
 | Cloud Run deploy + live URL | ✅ live — https://person8-831301563577.us-central1.run.app |
-| Live Elastic wiring (serverless + MCP endpoint) | 🚧 in progress |
-| Demo video + hackathon submission | 🚧 in progress |
+| Live Elastic wiring (serverless + MCP endpoint) | ✅ |
+| Demo video + hackathon submission | ✅ |
 
 Full architecture: [`docs/architecture.md`](docs/architecture.md).
 Full design spec: [`docs/person8-design.md`](docs/person8-design.md).
