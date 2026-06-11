@@ -1,0 +1,20 @@
+# Source upload for `gcloud run deploy --source` (Cloud Build). Keep the upload
+# lean; the Dockerfile needs pyproject.toml, README.md, LICENSE, src/, demo_workspace/.
+# Top-level-only excludes are anchored with / — a bare name would also match
+# nested dirs (it silently dropped nested demo_workspace dirs once).
+.git
+.gitignore
+.env
+.env.local
+/.venv
+/venv
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+*.egg-info
+/docs
+/tests
+/scripts
+/.agent
+.DS_Store

@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Env / secrets
+.env
+.env.local
+
+# OS
+.DS_Store
+
+# Tooling artifacts
+.playwright-mcp/
+
+# Task backlog cache (distributing-task-backlog skill)
+.cache/
+
+# Machine-local config (not committed)
+.mcp.json
+.vscode/
+.eval_cache.json
+
+# demo video artifacts (terminal-demo-video skill output)
+demo/out/

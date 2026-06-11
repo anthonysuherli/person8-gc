@@ -1,0 +1,32 @@
+[project]
+name = "person8"
+version = "0.1.0"
+description = "Research/investigation agent for the Google Cloud Rapid Agent Hackathon (Elastic track)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+dependencies = [
+    "google-adk>=2.2,<3",       # Agent Development Kit — pinned to the live-tested major
+    "google-antigravity>=0.1.2", # Antigravity SDK — demo CLI surface
+    "google-genai>=1.0.0",      # Gemini models
+    "protobuf>=7.0",            # Required by google-antigravity 0.1.x
+    "python-dotenv>=1.0.0",
+    "elasticsearch>=9,<10",
+    "textual>=0.60.0,<1.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["ruff", "pytest", "pytest-asyncio"]
+# office/PDF extraction for document ingestion; without these, ingest_documents
+# indexes text/code files only and skips docx/xlsx/pdf (graceful degrade)
+ingest = ["python-docx>=1.1", "openpyxl>=3.1", "pypdf>=4.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/person8"]
+
+[tool.ruff]
+line-length = 100

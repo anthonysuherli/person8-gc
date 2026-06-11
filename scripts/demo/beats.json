@@ -1,0 +1,42 @@
+{
+  "terminal": { "cols": 100, "rows": 30, "theme": "dracula", "font_size": 20 },
+  "pre_roll": [".venv/bin/python scripts/reset_kb.py --yes"],
+  "beats": [
+    {
+      "name": "Beat 1 — onboarding (cold start → schema → ingest)",
+      "min_seconds": 70,
+      "steps": [
+        { "comment": "# person8 — live Cloud Run service. KB is EMPTY: true cold start." },
+        { "command": "python3 scripts/live_turn.py --sse --session $TAKE_ID 'hi'" },
+        { "command": "python3 scripts/live_turn.py --sse --session $TAKE_ID '/app/demo_workspace/immigration'" },
+        { "command": "python3 scripts/live_turn.py --sse --session $TAKE_ID '1'" },
+        { "command": "python3 scripts/live_turn.py --sse --session $TAKE_ID 'Go ahead and create the schema now.'" },
+        { "command": "python3 scripts/live_turn.py --sse --session $TAKE_ID 'looks good, go ahead'" }
+      ]
+    },
+    {
+      "name": "Beat 2 — ask my own documents",
+      "min_seconds": 45,
+      "steps": [
+        { "comment": "# what does my own case look like? cited answer from ingested docs" },
+        { "command": "python3 scripts/live_turn.py --sse --session $TAKE_ID 'What is my current immigration status, and what deadlines should I be watching?'" }
+      ]
+    },
+    {
+      "name": "Beat 3 — research the regulation gap (enrichment, 3-5 min)",
+      "min_seconds": 10,
+      "steps": [
+        { "comment": "# gap: docs mention the rule but don't contain it — agent goes online" },
+        { "command": "python3 scripts/live_turn.py --sse --session $TAKE_ID 'My documents say to track the H-1B modernization rule. Research what changed recently and how it affects my extension and max-out plan.'" }
+      ]
+    },
+    {
+      "name": "Beat 4 — compounding recap",
+      "min_seconds": 20,
+      "steps": [
+        { "comment": "# instant rich answer: docs + freshly learned regulation findings fused" },
+        { "command": "python3 scripts/live_turn.py --sse --session $TAKE_ID 'Quick recap — my situation plus anything new I should worry about?'" }
+      ]
+    }
+  ]
+}
